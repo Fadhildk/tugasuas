@@ -8,10 +8,41 @@
 <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 
 <style>
-.error{
-color:#ff5c5c;
-font-size:13px;
-margin-top:5px;
+.error {
+    color: #ff5c5c;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #667eea;
+}
+
+.password-input {
+    padding-right: 45px !important;
 }
 </style>
 
@@ -39,12 +70,22 @@ margin-top:5px;
 </div>
 
 <div class="mb-3">
-<input type="password" id="password" name="password" class="form-control" placeholder="Password (min. 8 karakter)" required>
+<div class="password-container">
+<input type="password" id="password" name="password" class="form-control password-input" placeholder="Password (min. 8 karakter)" required>
+<button type="button" class="password-toggle" onclick="togglePasswordVisibility('password', this)">
+👁️
+</button>
+</div>
 <div id="passError" class="error"></div>
 </div>
 
 <div class="mb-3">
-<input type="password" name="password_confirmation" class="form-control" placeholder="Konfirmasi Password" required>
+<div class="password-container">
+<input type="password" id="password_confirmation" name="password_confirmation" class="form-control password-input" placeholder="Konfirmasi Password" required>
+<button type="button" class="password-toggle" onclick="togglePasswordVisibility('password_confirmation', this)">
+👁️
+</button>
+</div>
 </div>
 
 <button type="submit" id="btnDaftar" class="btn btn-login w-100" disabled>
@@ -106,6 +147,19 @@ btn.disabled = !valid;
 
 email.addEventListener("keyup", validate);
 password.addEventListener("keyup", validate);
+
+// Toggle password visibility
+function togglePasswordVisibility(fieldId, button) {
+    const field = document.getElementById(fieldId);
+    
+    if (field.type === 'password') {
+        field.type = 'text';
+        button.textContent = '👁️‍🗨️';
+    } else {
+        field.type = 'password';
+        button.textContent = '👁️';
+    }
+}
 </script>
 
 </body>
